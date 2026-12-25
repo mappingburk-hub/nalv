@@ -1,0 +1,34 @@
+# Nalv configuration. Copy to:
+#   Linux:   ~/.config/nalv/config.toml
+#   macOS:   ~/Library/Application Support/nalv/config.toml
+#   Windows: %APPDATA%\nalv\config.toml
+# Every setting is optional. Restart Nalv after editing.
+
+[window]
+width = 960
+height = 600
+
+[font]
+family = ""          # empty = system monospace font
+size = 14.0
+
+[terminal]
+shell = ""           # empty = your default shell
+args = []
+scrollback = 10000
+theme = "nalv-dark"  # or "nalv-light"
+option_as_meta = false  # macOS: true makes Option act as Alt/Meta
+
+[ai]
+enabled = true       # false turns all AI features off
+provider = "ollama"  # "ollama" or "cloud"; switch in the panel with Tab
+
+[ai.ollama]
+url = "http://localhost:11434"
+model = "llama3.2"   # run: ollama pull llama3.2
+
+[ai.cloud]
+api = "openai"       # "openai" (OpenAI-compatible) or "anthropic"
+url = "https://api.openai.com/v1"
+model = ""           # required, e.g. a model name from your provider
+api_key_env = "NALV_API_KEY"  # the key is read from this environment variable
